@@ -103,10 +103,12 @@ user, not for the employer.
 Follow `shared/writing-rules.md` and `voice.md`. Write, in the working
 folder:
 
-- `resume.txt` and `cover_letter.txt`, in the shape
-  `shared/draft-layout.md` gives. Plain text only; do not write HTML.
-- `claims.json`: the claim map for both, in the shape of
-  `shared/schemas/claim-map.json`
+- `resume.marked.txt` and `cover_letter.marked.txt`, in the shape
+  `shared/draft-layout.md` gives, with a tag after each claim that names the
+  fact IDs behind it. Plain text only; do not write HTML.
+
+Do not write `resume.txt`, `cover_letter.txt` or `claims.json` yourself. A
+script makes them from the marked drafts (decision 036).
 
 Follow "Tailoring to the posting" in `shared/writing-rules.md` for both.
 Write the letter by `shared/cover-letter.md`: four paragraphs that answer
@@ -116,21 +118,28 @@ text as evidence.
 
 Build the resume from the facts for this posting. Do not start from an old
 resume's structure or wording. Choose and order facts so the top two
-requirements are met in the first third of the page. Every bullet must be
-in the claim map with its fact IDs.
+requirements are met in the first third of the page. Never tag a claim with
+a fact that does not support all of it. If no confirmed fact supports it,
+leave the claim out.
 
 Before moving on, reread both drafts once against the posting and the
-claim map. Remove any claim you cannot map to a confirmed fact.
+facts.
 
-Then build the formatted files with `checks/build_docs.py`
-(`shared/draft-layout.md`). If it exits with 2, fix the text as the message
-says and run it again. Build again after every later change to a `.txt`
-file, including review fixes.
+Then make the files, in one command (`shared/draft-layout.md`):
+
+```sh
+python3 <this skill's folder>/checks/split_draft.py --workdir <working folder> &&
+python3 <this skill's folder>/checks/build_docs.py --workdir <working folder> --page letter
+```
+
+If either exits with 2, fix the marked draft as the message says and run
+both again. Make every later change, including review fixes, in the marked
+draft and run both again. Never edit the files they make.
 
 If the user also asked for answers to application questions, draft them
-from `answers.md` and confirmed facts into `answers.txt`, add them to the
-claim map as document `answers`, and skip any EEO, age or attestation
-question with a note that the user answers it.
+from `answers.md` and confirmed facts into `answers.marked.txt`, tagged the
+same way, and skip any EEO, age or attestation question with a note that
+the user answers it.
 
 If the user asks to revise a letter that already exists, follow "Revising an
 existing letter" in `shared/cover-letter.md`: keep their voice, change only
@@ -143,19 +152,38 @@ checks and an independent reviewer and returns a result in the shape of
 `shared/schemas/review-result.json`. The PDF check cannot run yet; the
 review skill knows to skip it before upload.
 
+The reviewer takes a minute or so. In the same step that starts it, create
+the application folder and upload `posting.md`, `posting.json` and
+`plan.md` (section 8). Those do not depend on the review. The drafts do, so
+they wait for it.
+
 If the result is Blocked and fix rounds remain (`drafting.fix_rounds`,
 default 1):
 
 - Fix only the blockers, using the reviewer's `fix` lines and only
   confirmed facts. Do not rewrite unrelated text.
-- Update `claims.json`, build the files again, then run the review again
-  (round 1, and so on).
+- Make the fixes in the marked drafts, run both scripts again, then run the
+  review again (round 1, and so on).
 
 A blocker with `fix: null` (for example a requirement the user cannot
 meet, or a fact that needs confirming) cannot be fixed by you. Stop fixing
 and go to save; the row stays Drafting.
 
 ## 8. Save
+
+Connector calls that do not depend on each other go out together in one
+step, not one at a time (decision 036). The steps are:
+
+1. While the reviewer runs: create the folder, then upload the three
+   supporting files.
+2. After the review: create both Google Docs.
+3. Export both PDFs.
+4. Run the PDF check (section 9) on the exported files.
+5. Upload the PDFs, `claims.json` and `review.json`, and update the Leads
+   row (section 10).
+
+If a call fails, retry that one. Do not repeat the ones that worked, or the
+folder ends up with duplicates.
 
 Create the application folder in `locations.output_folder_url`, named by
 `output.folder_name` (default `{date} {employer} - {title}`; strip
@@ -185,16 +213,20 @@ Do not upload the working `.docx` or `.html` files themselves.
 
 Also save `posting.md` (if `output.save_posting` is true), `posting.json`,
 `claims.json`, `plan.md` and the review result as `review.json`, all as
-plain text files.
+plain text files. Pass each one by file reference if the connector offers a
+way, rather than typing its content again. Do not upload the marked drafts
+or the review prompts.
 
 In local test mode, write all of this to `jss-work/<date>/<folder name>/`
 instead.
 
 ## 9. PDF check
 
-If a PDF was made, run the review skill's PDF check on the downloaded PDFs
-(`review` skill, "after upload" step). A failure is a blocker. Do not try
-to fix layout problems by building a PDF another way; report it.
+If a PDF was made, run the review skill's PDF check on the exported PDFs
+(`review` skill, "after export" stage) before uploading them, and put the
+finding in `review.json`. A failure is a blocker. Upload the PDF anyway, so
+the user can see it. Do not try to fix layout problems by building a PDF
+another way; report it.
 
 ## 10. Status
 

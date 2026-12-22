@@ -1,11 +1,42 @@
 # Layout for the resume and cover letter
 
-This file says how `resume.txt` and `cover_letter.txt` are written so that
-`checks/build_docs.py` can turn them into formatted documents (decision
-035). It does not say what they contain; `writing-rules.md` does that.
+This file says how a draft is written so that scripts can turn it into the
+claim map and the formatted documents (decisions 035 and 036). It does not
+say what a draft contains; `writing-rules.md` does that.
 
-You write plain text only. The script sets every font, size, margin and
-rule, so there is no HTML or styling to write. It changes no words.
+You write plain text only, once. The scripts set every font, size, margin
+and rule, so there is no HTML or styling to write. They change no words.
+
+## Marked drafts
+
+Write `resume.marked.txt` and `cover_letter.marked.txt`: the text in the
+shapes below, with a tag after each claim.
+
+```
+- Cut write-offs 31% with a monthly expiration review. [[F-011]]
+Title | Employer    Jun 2021 – Present [[F-001]]
+I am applying for the Analyst role. [[target]] I run the monthly reconciliation [[F-014]] and write basic SQL. [[F-031]]
+```
+
+| Tag | For |
+| --- | --- |
+| `[[F-011 F-012]]` | A factual claim, with every fact ID behind it |
+| `[[target]]` | The employer or job title being applied to |
+| `[[motivation: answers.md, Why this kind of role?]]` | Why the user wants the role, and where that comes from |
+| `[[connective]]` | A plain sentence that claims nothing |
+
+- A tag covers the text before it on the same line, back to the previous
+  tag. Put it after the punctuation. Keep each stretch under 400 characters.
+- All text needs a tag, except the name, contact line, section headings and
+  `Location:` lines, and in the letter also the date block and the sign-off.
+  The script stops and names any line that has none.
+
+```sh
+python3 <this skill's folder>/checks/split_draft.py --workdir <working folder>
+```
+
+It writes `resume.txt`, `cover_letter.txt` and `claims.json`. Change the
+marked draft and run it again; never edit what it wrote.
 
 ## Build
 
@@ -25,7 +56,7 @@ It writes, for each document whose `.txt` is there:
   instead of at the right edge.
 
 Exit code 2 means the text does not have the shape below. The message says
-what to fix. Run it again after any change to a `.txt` file.
+what to fix. Run it again after every run of `split_draft.py`.
 
 ## Resume text
 
