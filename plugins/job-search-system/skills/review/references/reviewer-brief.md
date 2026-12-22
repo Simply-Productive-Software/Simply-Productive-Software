@@ -21,7 +21,7 @@ blocker (`never_in_draft`).
 
 Go through each document line by line.
 
-1. **Trace every factual claim** (employer, title, date, number, tool,
+1. **Trace every factual claim** (headline, employer, title, date, number, tool,
    credential, result, scope, responsibility) to a `[confirmed]` line in
    `facts.md`.
    - No line supports it: `claim_not_traced`.
@@ -35,8 +35,11 @@ Go through each document line by line.
    - It claims or implies something in the Do not claim section:
      `do_not_claim`.
    - It breaks a rule in the Wording rules section: `wording_rule`.
+   - It uses the posting's wording for work the facts describe as
+     something smaller or different: `overstated`.
    Statements of motivation ("I want to...") and plain connecting
-   sentences are not factual claims.
+   sentences are not factual claims. Neither is the date line of the
+   cover letter.
    Also, in each document, an internal name a reader outside the employer
    would not know (a product, feature, project or team name, an unclear
    acronym) with no description at its first mention, in the words of a
@@ -86,6 +89,9 @@ notes on:
 
 - Are the posting's top two requirements visibly met in the first third of
   the resume?
+- Which of the posting's main responsibilities have no visible evidence in
+  the resume, though the facts support them?
+- Bullets that repeat the posting's words with nothing specific behind them.
 - Anything generic that could be in anyone's application.
 - Anything that sounds overstated even though it traces to a fact.
 - Requirements the draft does not address, and whether that will get it
@@ -94,8 +100,8 @@ notes on:
   believable?
 - Anything that does not sound like the writer in `voice.md`.
 - Cover letter (`shared/cover-letter.md`): could it go to a competitor
-  unchanged? Does each example tell what the writer did and why it matters
-  for this job, or does it set facts side by side? Is the close plain and
+  unchanged? Do the middle paragraphs answer the posting's main needs with
+  specific work, or do they set facts side by side? Is the close plain and
   about helping, not a demand? Is a requirement the facts do not show left
   unsaid, or implied as met? Is the letter under half the length in
   `voice.md`, or over one page?

@@ -228,6 +228,30 @@ def _is_range_line(line):
     return len(dates) >= 2 or bool(re.search(r"\b(present|current|now)\b", line, re.I))
 
 
+LETTER_DATE_RE = re.compile(
+    r"(?:(\d{1,2})(?:st|nd|rd|th)?\s+)?" + MONTH + r"\.?\s+(?:(\d{1,2})(?:st|nd|rd|th)?,?\s+)?((?:19|20)\d{2})", re.I)
+
+
+def _letter_date(text):
+    """The date line of a cover letter (decision 035): a line near the top
+    that is only a full date. Returns (span, date) or (None, None)."""
+    from datetime import date as _d
+    seen = pos = 0
+    for ln in text.splitlines(keepends=True):
+        m = LETTER_DATE_RE.fullmatch(ln.strip())
+        if m and bool(m.group(1)) != bool(m.group(3)):
+            try:
+                when = _d(int(m.group(4)), MONTH_NUM[m.group(2)[:3].lower()], int(m.group(1) or m.group(3)))
+            except ValueError:
+                return None, None
+            return (pos, pos + len(ln.rstrip("\r\n"))), when
+        seen += bool(ln.strip())
+        pos += len(ln)
+        if seen >= 5:
+            break
+    return None, None
+
+
 def check_facts_trace(ctx, docs):
     blockers, warnings = [], []
     facts = ctx.facts
@@ -248,6 +272,13 @@ def check_facts_trace(ctx, docs):
 
     for doc in docs:
         text = ctx.text[doc]
+        if doc == "cover_letter":
+            span, when = _letter_date(text)
+            if span:
+                text = _blank(text, span)
+                if abs((lib.today() - when).days) > 14:
+                    warnings.append(warning("facts_trace", f"The cover letter is dated {when.isoformat()}. "
+                                                           "Check that the date is right."))
         clean = scrub(text, contact_vals)
         dates, nums = scan(clean)
         seen = set()
@@ -570,7 +601,15 @@ def check_language(ctx, docs):
 
 # --------------------------------------------------------------------- pdf
 
-PDF_HEADINGS = ["summary", "skills", "experience", "education", "certifications"]
+PDF_HEADINGS = ["summary", "skills", "experience", "education", "certifications",
+                "education and certifications"]
+
+
+def _squash(s):
+    """Lowercase letters and digits only, so spacing, line breaks, bullets
+    and ligatures in extracted PDF text do not matter."""
+    import unicodedata
+    return re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKC", s).lower())
 
 
 def _fonts(resources, depth=0):
@@ -652,15 +691,20 @@ def check_pdf(ctx, docs):
                     else "the full name does not appear in the extracted text.")
         txt = ctx.text.get(doc)
         if txt is not None:
-            wanted = [_heading_key(ln) for ln in txt.splitlines() if _heading_key(ln) in headings]
-            pdf_lines = [_heading_key(ln) for ln in text.splitlines()]
-            pos = 0
-            for h in wanted:
-                try:
-                    pos = pdf_lines.index(h, pos) + 1
-                except ValueError:
-                    bad(f"heading '{h}' is missing from the PDF text or out of order.")
+            # PDFs exported from Google Docs do not always extract with a
+            # heading on its own line, so look for each heading followed by
+            # the start of the line after it, ignoring spacing.
+            lines = [ln for ln in txt.splitlines() if _squash(ln)]
+            flat, pos = _squash(text), 0
+            for i, ln in enumerate(lines):
+                if _heading_key(ln) not in headings:
+                    continue
+                after = _squash(lines[i + 1])[:12] if i + 1 < len(lines) else ""
+                at = flat.find(_squash(ln) + after, pos)
+                if at < 0:
+                    bad(f"heading '{_heading_key(ln)}' is missing from the PDF text or out of order.")
                     break
+                pos = at + len(_squash(ln))
             tw = set(w for w in lib.words(txt) if len(w) > 1)
             pw = set(lib.words(text))
             if tw:

@@ -100,8 +100,8 @@ skill sits under a `###` category heading inside `## Skills and tools`.
 
 1. One line per category, in the form `Label: item, item, item`. The label
    is the category heading from `facts.md`, word for word. Items are
-   separated by commas. In the HTML each line is a bullet and the label is
-   underlined (`html-layout.md`).
+   separated by commas. Each category is its own line with no bullet, and
+   the label prints in bold (`draft-layout.md`).
 2. Only categories with at least one item relevant to the posting get a
    line. Order the lines, and the items within a line, by what the posting
    asks for first.
@@ -145,50 +145,90 @@ Category words in sentences follow the same rule. A summary or cover
 letter must not call a skill by a kind it is not confirmed as (for example
 "tools such as Python" when Python sits under Languages).
 
+## Tailoring to the posting
+
+A reader, or software, compares the draft with the posting. Make the match
+easy to see without claiming more than the facts say (decision 035).
+
+1. **Use the posting's words for work the user has done.** If the posting
+   says "roadmap, resourcing and scheduling" and the facts show the user did
+   those things, write those words. If the facts show something close but
+   not the same, use the facts' words. Never copy a phrase the facts do not
+   support, and do not repeat a phrase just to repeat it.
+2. **Cover the responsibilities, not only the top one.** Go down the
+   posting's responsibilities and requirements. Each one the facts support
+   should be visible in a bullet, the summary or the skills.
+3. **Order bullets by the posting.** Within a role, the bullet that answers
+   the posting's most important responsibility comes first.
+4. **Back the matching words with a specific.** After the posting's phrase,
+   give what it was, how big, or what changed. A bullet that only restates
+   the posting is not evidence.
+5. **Show preferred items the user has.** A preferred tool, platform or
+   credential the facts confirm goes in the summary or a bullet as well as
+   in Skills. Mark a lapsed credential as former.
+6. **Leave gaps visible to the user, not hidden in the draft.** A required
+   item the facts do not show goes in the plan's "What is thin".
+
 ## Resume layout (so application portals can parse it)
+
+`draft-layout.md` has the exact text shape. The build script does the
+formatting.
 
 - One column. No tables, text boxes, columns, headers, footers, icons or
   images.
-- The user's full name as the first line, then one contact line.
-- Standard section headings, in this order unless the posting gives a
-  reason to change it: Summary, Skills, Experience, Education (and
-  Certifications, if any, after Education or merged into it).
-- Experience newest first. Each role: title, employer, location if the
-  fact has it, dates in the `voice.md` format, then bullets.
-- Plain bullets, each one line or two at most, each traceable to fact IDs.
+- The user's full name as the first line, then the headline, then one
+  contact line with ` · ` between items: email, phone, city and region,
+  links. Write a link without `https://` or `www.`.
+- **Headline**: the kind of role the user does, in a few words. Use the
+  posting's plain name for it only if a confirmed title or role is the same
+  kind and level of work. Otherwise use the most recent confirmed title
+  that fits. Never use a title the user is only hoping for. It is a claim,
+  so it goes in the claim map with a role's fact ID.
+- Sections in this order unless the posting gives a reason to change it:
+  Summary, Experience, Skills, Education & Certifications.
+- **Summary**: three or four sentences. What the user is and for how long,
+  in the posting's terms; the most recent scope with one result; earlier
+  work or platforms the posting asks for; any other strength it names.
+- **Experience**: newest first. Each role is `Title | Employer` with the
+  dates at the right, the location on the next line if the fact has it,
+  then bullets. Months follow the `voice.md` format, with an en dash
+  between dates.
+- Plain bullets, each one to three lines, four at most, each traceable to
+  fact IDs. A bullet can hold the work, how it was done and what changed.
 - One bullet per initiative or outcome. When several facts describe one
   product, project or program (the work, the launch, the metrics, the
   process around it), merge them into one bullet with every fact ID
-  behind it, rather than one bullet per fact. If a role needs more than
-  about six bullets, look for bullets to merge before cutting anything.
+  behind it, rather than one bullet per fact.
+- Give the most relevant recent role the most room, up to about eight
+  bullets. Taper after that: two to four for the next roles, one for the
+  oldest. Look for bullets to merge before cutting anything.
+- An "Earlier work:" line, if the facts support one, is a plain line at the
+  end of Experience.
 - Length as set in `voice.md`. If none is set: one page for under about 10
   years of relevant work, otherwise up to two.
-- Lead with what the posting asks for first. The reader should see the top
-  two requirements met in the first third of the page.
-- Type sizes and spacing follow `html-layout.md`: 11 pt body text, with the
-  name and headings only slightly larger.
+- The reader should see the top two requirements met in the first third of
+  the first page.
 
 ## Cover letter layout
 
-- The user's full name as the first line and the same contact line as the
-  resume. No date line unless `voice.md` asks for one.
+`draft-layout.md` has the exact text shape. `cover-letter.md` says how to
+choose and write the content.
+
+- The user's full name as the first line, then the same contact line as the
+  resume. No headline.
+- The date, the employer's name, and the greeting. The date is the only
+  date in a draft that needs no fact. `voice.md` can turn the date off.
 - Greeting to a named person only if the posting names one; otherwise
-  "Hello," or the `voice.md` choice.
-- Three to five short paragraphs within the `voice.md` length (default
-  250 to 350 words, one page): why this role, one or two examples told as
-  stories, anything the situation fields call for, a short close that
-  offers how the user would help. How to choose and tell the examples is
-  in `cover-letter.md` (decision 026).
+  "Dear Hiring Manager," or the `voice.md` choice.
+- Four paragraphs within the `voice.md` length (default 250 to 350 words,
+  one page).
 - Name the target employer and job title exactly as the posting does.
-- Sign off with `preferred_name` if set, else `full_name`.
-- Each paragraph is its own `p` with space after it, and the text is 11 pt.
-  The name is not larger than 15 pt. Both follow `html-layout.md`.
+- Sign off with "Sincerely," or the `voice.md` choice, then `full_name`.
 
 ## Files
 
-Write the draft first as clean HTML (headings, paragraphs, lists only, with
-the inline styles in `html-layout.md`) and as plain text. Bare tags with no
-styles import into Google Docs with oversized headings and no paragraph
-spacing. The HTML becomes the Google Doc; the PDF is exported from
-the Google Doc so fonts are embedded and the text extracts cleanly. Do not
-build PDFs with a script and standard fonts.
+Write each draft once, as plain text in the shape `draft-layout.md` gives,
+and run `checks/build_docs.py` to make the formatted files. The `.docx`
+becomes the Google Doc, and the PDF is exported from the Google Doc so fonts
+are embedded and the text extracts cleanly. Do not build PDFs with a script,
+and do not write HTML by hand.
