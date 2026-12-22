@@ -92,8 +92,8 @@ user, not for the employer.
 4. **Angle**: one sentence on why this person fits this job, made only of
    confirmed facts and the user's own reasons (`answers.md`, `wants.md`).
 5. **Letter plan** (`shared/cover-letter.md`): what the employer needs most,
-   the one or two examples chosen (story IDs or fact IDs) and what each one
-   shows, and the reason for the role if the user has given one.
+   the evidence for each need (fact IDs or story IDs) and which paragraph it
+   goes in, and the reason for the role if the user has given one.
 6. **What is thin**: at most three lines. The user will see this. Include a
    required item the facts do not show, and any chosen example that has
    little detail.
@@ -103,19 +103,16 @@ user, not for the employer.
 Follow `shared/writing-rules.md` and `voice.md`. Write, in the working
 folder:
 
-- `resume.html` and `resume.txt`
-- `cover_letter.html` and `cover_letter.txt`
-
-Write both HTML files with the markup and inline styles in
-`shared/html-layout.md` (11 pt body, slightly larger headings, space between
-paragraphs). Do not write bare tags. The layout never changes the wording.
+- `resume.txt` and `cover_letter.txt`, in the shape
+  `shared/draft-layout.md` gives. Plain text only; do not write HTML.
 - `claims.json`: the claim map for both, in the shape of
   `shared/schemas/claim-map.json`
 
-Write the letter by `shared/cover-letter.md`: one or two examples told as
-stories (what happened, what the user did, what changed, why it matters
-for this role), a plain close about how the user would help, and the
-length in `voice.md`. Do not reuse an old letter's text as evidence.
+Follow "Tailoring to the posting" in `shared/writing-rules.md` for both.
+Write the letter by `shared/cover-letter.md`: four paragraphs that answer
+the posting's main needs with specific evidence, a plain close about how the
+user would help, and the length in `voice.md`. Do not reuse an old letter's
+text as evidence.
 
 Build the resume from the facts for this posting. Do not start from an old
 resume's structure or wording. Choose and order facts so the top two
@@ -124,6 +121,11 @@ in the claim map with its fact IDs.
 
 Before moving on, reread both drafts once against the posting and the
 claim map. Remove any claim you cannot map to a confirmed fact.
+
+Then build the formatted files with `checks/build_docs.py`
+(`shared/draft-layout.md`). If it exits with 2, fix the text as the message
+says and run it again. Build again after every later change to a `.txt`
+file, including review fixes.
 
 If the user also asked for answers to application questions, draft them
 from `answers.md` and confirmed facts into `answers.txt`, add them to the
@@ -146,7 +148,8 @@ default 1):
 
 - Fix only the blockers, using the reviewer's `fix` lines and only
   confirmed facts. Do not rewrite unrelated text.
-- Update `claims.json`, then run the review again (round 1, and so on).
+- Update `claims.json`, build the files again, then run the review again
+  (round 1, and so on).
 
 A blocker with `fix: null` (for example a requirement the user cannot
 meet, or a fact that needs confirming) cannot be fixed by you. Stop fixing
@@ -159,15 +162,26 @@ Create the application folder in `locations.output_folder_url`, named by
 characters Drive does not allow, such as `/`). Then, for each format in
 `output.formats`:
 
-- `google_doc`: create a Google Doc from `resume.html` and one from
-  `cover_letter.html` (Drive connector, `contentMimeType: text/html`,
-  converted to a Google Doc). Names from `output.resume_file_name` and
-  `output.cover_letter_file_name`.
+- `google_doc`: create a Google Doc from `resume.docx` and one from
+  `cover_letter.docx` (Drive connector, file content as base64,
+  `contentMimeType`
+  `application/vnd.openxmlformats-officedocument.wordprocessingml.document`,
+  converted to a Google Doc, which is the default). Names from
+  `output.resume_file_name` and `output.cover_letter_file_name`. If the
+  connector's description offers a way to pass a file by reference, use it
+  instead of typing base64. If the `.docx` upload fails, create the Doc from
+  `resume.html` or `cover_letter.html` with `contentMimeType: text/html`, and
+  tell the user the simpler layout was used and why.
 - `pdf`: export each Google Doc as `application/pdf`, save the PDF in the
-  working folder, then upload it to the application folder. If there is no
+  working folder, then upload it to the application folder with
+  `contentMimeType: application/pdf` and
+  `disableConversionToGoogleType: true`. Without the second one, Drive turns
+  the PDF into another Google Doc. If there is no
   Google Doc (google_doc not in formats), create one, export, and trash it.
 - `docx`: export each Google Doc as `.docx` the same way.
 - `markdown`: upload the `.txt` versions as `.md` plain text files.
+
+Do not upload the working `.docx` or `.html` files themselves.
 
 Also save `posting.md` (if `output.save_posting` is true), `posting.json`,
 `claims.json`, `plan.md` and the review result as `review.json`, all as

@@ -115,6 +115,19 @@ exactly (normalization rules in `shared/tracker.md`). Tests compare against
 cases taken from `collector/test/units.test.js`, plus: `The Acme Co.` +
 `Sr. Analyst` + `Spokane, WA (Hybrid)` gives `acme|sr analyst|spokane`.
 
+### `build_docs.py`
+
+```sh
+python3 checks/build_docs.py --workdir DIR [--page letter|a4]
+```
+
+Not a check. It lives here because every skill that drafts or reviews gets
+this folder. Turns `resume.txt` and `cover_letter.txt` into `.docx` files,
+plus `.html` fallbacks, with the layout in `shared/draft-layout.md`
+(decision 035). It changes no words. Standard library only. Prints
+`{"built": [...], "page": "letter"}`; exit 2 with `error` and `fix` if the
+text does not have the expected shape.
+
 ## Working folder layout
 
 `run_checks.py` reads these from `--workdir`. All are optional except where
@@ -175,6 +188,8 @@ confirmed fact line.
   title of a confirmed Roles line (normalized as in `shared/tracker.md`).
   Any employer named anywhere in the drafts that matches only an
   unconfirmed line is a blocker.
+- The date line of the cover letter (a line near the top that is only a full
+  date) is not traced. Warning if it is more than 14 days from today.
 - Allowed without a fact: numbers and dates that are part of the contact
   details in `profile.yaml`, the target job title and employer from
   `lead.json`, ordinal list markers, and numbers inside the posting's own
@@ -274,8 +289,12 @@ For each PDF:
   parse in a real application portal; that is the case this catches.
 - The full name appears in the text.
 - The section headings in the matching `.txt` (lines that are exactly one
-  of Summary, Skills, Experience, Education, Certifications, or the
+  of Summary, Skills, Experience, Education, Certifications, Education &
+  Certifications, or the
   `voice.md` variants) appear in the PDF text in the same order.
+  Each heading is looked for together with the start of the next line,
+  ignoring spaces and line breaks, because PDFs exported from Google Docs do
+  not always extract with a heading on its own line.
 - At least 90 percent of the distinct words in the `.txt` appear in the PDF
   text.
 - Warning if the page count is over the resume length in `voice.md`.

@@ -3,15 +3,15 @@
 `writing-rules.md` says what a letter may claim and how it is laid out.
 This file says how to make it good. It applies to the cover letter in draft
 mode, to a user's request to revise one, and to the reviewer's read
-(decision 026). Where this file and `voice.md` or an employer's instructions
+(decisions 026 and 035). Where this file and `voice.md` or an employer's instructions
 disagree, they win.
 
 ## What a letter is for
 
-A resume lists what the user did. A letter makes a case the resume cannot
-make alone: what this employer needs most, the one or two things the user
-did that show it, and how they connect. If a sentence repeats a resume
-bullet without adding why it matters here, cut it or make it a story.
+A resume lists what the user did. A letter answers the posting: it takes
+what this employer asks for and shows, in connected prose, where the user
+has done it. It picks and groups the evidence so the reader does not have to
+search the resume for it.
 
 A letter that could be sent unchanged to a competitor is not finished.
 
@@ -38,19 +38,20 @@ A letter that could be sent unchanged to a competitor is not finished.
    responsibilities that explain why the role is open, split into required
    and preferred. Use the employer's words where they describe the user's
    work accurately.
-2. **Choose one or two examples.** Not a career summary. Prefer a story in
-   `stories.md`; otherwise build one from confirmed facts. For each example
-   note what the user personally did, the confirmed outcome or scope, and
-   why it matters for this job. Use a number only if a confirmed fact has
+2. **Match evidence to those needs.** For each one, pick the strongest
+   confirmed fact or story. Note what the user personally did and the
+   confirmed outcome or scope. Use a number only if a confirmed fact has
    it. With no number, name a concrete deliverable or scope instead. Do not
-   turn a team result into a personal one, and do not raise scope.
-3. **Choose one angle** from the table below.
-4. **Tell the examples as stories.** See "Telling the example" below.
-5. **Write the letter** (shape and length below).
-6. **Read it as a skeptical hiring manager.** Competitor test. Does it add
-   something the resume does not? Does every claim trace? Is the closing
-   plain? Does the opening say the role and a specific reason? Fix, or move
-   the issue to the notes.
+   turn a team result into a personal one, and do not raise scope. Leave out
+   work that answers nothing in the posting.
+3. **Choose one angle** from the table below. It decides what leads.
+4. **Write the letter** in the four-paragraph shape below, using the
+   posting's words where the facts support them ("Tailoring to the posting"
+   in `writing-rules.md`).
+5. **Read it as a skeptical hiring manager.** Competitor test. Is each main
+   need answered with something specific? Does every claim trace? Is the
+   closing plain? Does the opening name the role and say what the user is?
+   Fix, or move the issue to the notes.
 
 ## Angles
 
@@ -75,43 +76,55 @@ certification, a language, a tool), do not imply the user has it. Say what
 the user does have, once, and put the gap in the notes for the user. Never
 hide it in vague words.
 
-## Telling the example
-
-An example is a short story, not two facts set side by side. Each one
-answers four things, in plain sentences:
-
-1. What was going on, and why it mattered.
-2. What the user did, in the first person, specifically.
-3. What changed, using only confirmed outcomes.
-4. Why that matters for this role: one sentence in the posting's terms.
-
-Do not leave two facts next to each other and let the reader guess how they
-relate. If a trained coach is said to have worked with a CTO, the letter
-must say what the coaching approach was in that moment, or not draw the
-line at all. A sentence that links facts may interpret them; it may not add
-a fact.
-
-Sentences that interpret, motivate or connect need no fact ID. Everything
-factual in the story does, in the claim map.
-
 ## Shape and length
 
-- Open with the role and a specific reason for interest or fit, in the
-  user's voice. No canned opening.
-- Two short middle paragraphs, one example each, or one longer paragraph if
-  the user has only one strong story. Each example gets enough room to
-  tell it (see the steps above).
-- End with one or two plain sentences about how the user would help: add
-  value, support the team, help it deliver. Do not ask for a conversation
-  about how the user would run something, and do not demand a reply. A
-  simple "I'd like to talk" is fine only if `voice.md` says that is how the
-  user writes.
+Four paragraphs (decision 035):
+
+1. **Opening, two or three sentences.** The role, named as the posting names
+   it, with the team or product line if the posting gives one. Then what the
+   user is, in the posting's terms, and their most recent scope. No canned
+   opening. A career change or lower title is stated here
+   (`writing-rules.md`).
+2. **Most relevant role.** Where and when, then the work that answers the
+   posting's main responsibilities, in the posting's order. Each sentence
+   gives one specific thing the user did and, where a fact has it, what
+   changed.
+3. **What else the posting asks for.** A second theme from the posting (a
+   way of working, a platform, a tool), then earlier roles that show
+   required or preferred items, then the tools and practices the posting
+   names that the user has.
+4. **Close, one or two sentences.** How the user would help this team, in
+   terms of the work the posting describes. Do not ask for a conversation
+   about how the user would run something, and do not demand a reply. A
+   simple "I'd like to talk" is fine only if `voice.md` says that is how the
+   user writes.
+
+If the user has few facts that match, use a shorter third paragraph or drop
+it. Do not pad.
+
 - Length: `voice.md` sets it. With no setting, 250 to 350 words of body text,
-  and never more than one page. Shorter reads as thin and longer is
-  rarely read. An employer's instruction (a word limit, a portal field,
-  specific questions) overrides every default here. Match a portal field's
-  length and leave out the postal block.
+  and never more than one page. An employer's instruction (a word limit, a
+  portal field, specific questions) overrides every default here. Match a
+  portal field's length and leave out the header, date and employer lines.
 - Greeting and sign-off follow `writing-rules.md`.
+
+## Connecting the evidence
+
+The middle paragraphs carry several examples, so keep them from reading as a
+list:
+
+- Group facts about one project together: what it was, what the user did,
+  what changed.
+- Do not leave two facts next to each other and let the reader guess how
+  they relate. Say the link, or separate them.
+- Use one longer story when one example answers the posting better than
+  several short ones would, and for career changes, where the reader needs
+  to see how the work carries over. Say what was going on, what the user
+  did, what changed, and why it matters for this role.
+- A sentence that links facts may interpret them; it may not add a fact.
+
+Sentences that interpret, motivate or connect need no fact ID. Everything
+factual does, in the claim map.
 
 ## Voice
 
@@ -143,6 +156,6 @@ once; do not call a letter tailored when the posting was not read.
 
 When the user asks what is weak and does not ask for a rewrite, give up to
 three prioritized issues, each with a concrete edit. Do not rewrite the
-whole letter. Lead with the issue that most changes the case: a story that
-does not connect, a claim that does not trace, a closing that asks for too
+whole letter. Lead with the issue that most changes the case: a main
+requirement left unanswered, facts that do not connect, a claim that does not trace, a closing that asks for too
 much, a gap left unstated, or a sentence that any applicant could write.
