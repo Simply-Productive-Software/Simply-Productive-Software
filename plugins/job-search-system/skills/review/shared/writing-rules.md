@@ -203,7 +203,9 @@ formatting.
   bullets. Taper after that: two to four for the next roles, one for the
   oldest. Look for bullets to merge before cutting anything.
 - An "Earlier work:" line, if the facts support one, is a plain line at the
-  end of Experience.
+  end of Experience. It names only roles that came before every role shown
+  in full. A role from between two shown roles gets its own entry, or its
+  absence reads as a gap.
 - Length as set in `voice.md`. If none is set: one page for under about 10
   years of relevant work, otherwise up to two.
 - The reader should see the top two requirements met in the first third of

@@ -173,7 +173,10 @@ characters Drive does not allow, such as `/`). Then, for each format in
   `resume.html` or `cover_letter.html` with `contentMimeType: text/html`, and
   tell the user the simpler layout was used and why.
 - `pdf`: export each Google Doc as `application/pdf`, save the PDF in the
-  working folder, then upload it to the application folder. If there is no
+  working folder, then upload it to the application folder with
+  `contentMimeType: application/pdf` and
+  `disableConversionToGoogleType: true`. Without the second one, Drive turns
+  the PDF into another Google Doc. If there is no
   Google Doc (google_doc not in formats), create one, export, and trash it.
 - `docx`: export each Google Doc as `.docx` the same way.
 - `markdown`: upload the `.txt` versions as `.md` plain text files.
