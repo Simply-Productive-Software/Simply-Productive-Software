@@ -115,6 +115,34 @@ exactly (normalization rules in `shared/tracker.md`). Tests compare against
 cases taken from `collector/test/units.test.js`, plus: `The Acme Co.` +
 `Sr. Analyst` + `Spokane, WA (Hybrid)` gives `acme|sr analyst|spokane`.
 
+### `split_draft.py`
+
+```sh
+python3 checks/split_draft.py --workdir DIR
+```
+
+Not a check. Reads `resume.marked.txt`, `cover_letter.marked.txt` and
+`answers.marked.txt` (any may be missing) and writes the matching `.txt`
+files and `claims.json` (decision 036). The tags are in
+`shared/draft-layout.md`. Text with no tag, a bad tag or a claim that does
+not fit the claim map exits 2 with `error` and `fix`, and nothing is
+written. `answers` may have untagged text, because it holds the questions.
+A document already in `claims.json` that has no marked file is kept. Needs
+`jsonschema`.
+
+### `review_prompt.py`
+
+```sh
+python3 checks/review_prompt.py --workdir DIR [--round N] [--module NAME] [--brief FILE]
+```
+
+Not a check. Writes `review-prompt-<N>.md` with everything the independent
+reviewer gets, and prints `{"file": "...", "characters": N}` (decision 036).
+From `profile.yaml` it takes only `situation` and `modules`. It never
+includes `claims.json` or `plan.md`. The brief defaults to
+`../references/reviewer-brief.md`, which only the review skill has. Needs
+`pyyaml`.
+
 ### `build_docs.py`
 
 ```sh
@@ -136,6 +164,7 @@ a check says otherwise.
 | File | What |
 | --- | --- |
 | `resume.txt`, `cover_letter.txt`, `answers.txt` | Draft text. For drafts the system made, written by the drafter. For a user's own draft, exported from a Google Doc as plain text, so do not depend on exact layout |
+| `resume.marked.txt`, `cover_letter.marked.txt`, `answers.marked.txt` | Drafts with claim tags. Only `split_draft.py` reads these |
 | `resume.pdf`, `cover_letter.pdf` | Exported from the Google Doc |
 | `claims.json` | Claim map (`shared/schemas/claim-map.json`) |
 | `posting.md` | Full posting text. First two lines `Source: <url>` and `Captured: <YYYY-MM-DD>` |

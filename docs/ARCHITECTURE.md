@@ -60,7 +60,7 @@ Each skill is self-contained because an installed skill may have no access to an
 | Artifact | What it does | Why it is needed |
 | --- | --- | --- |
 | `skills/{onboard,apply,review}/shared/` | Shared rules and schemas: profile and tracker handling, untrusted-input rules, writing rules, cover letter guide, skill categories, draft layout, the experienced-candidate module, three JSON schemas, `tracker-schema.yaml` and `default-settings.yaml` | Every skill reads the same rules from inside its own folder |
-| `skills/{onboard,apply,review}/checks/` | The Python check scripts (`run_checks.py`, `checkers.py`, `lib.py`, `validate.py`, `dedupe_key.py`), the script that formats drafts (`build_docs.py`), `requirements.txt`, the age-phrase list and a README | The code checks catch what a model can miss: numbers, dates, employers, skill labels, contact details, banned phrases, spelling and PDF text. Tests are left out of the build |
+| `skills/{onboard,apply,review}/checks/` | The Python check scripts (`run_checks.py`, `checkers.py`, `lib.py`, `validate.py`, `dedupe_key.py`), the scripts that prepare and format drafts (`split_draft.py`, `build_docs.py`) and the reviewer's file (`review_prompt.py`), `requirements.txt`, the age-phrase list and a README | The code checks catch what a model can miss: numbers, dates, employers, skill labels, contact details, banned phrases, spelling and PDF text. Tests are left out of the build |
 | `skills/onboard/templates/profile/` | The eight starting files for the user's Profile folder: `profile.yaml`, `facts.md`, `wants.md`, `voice.md`, `stories.md`, `answers.md`, `sources.yaml`, `settings.yaml` | Onboarding copies these into the user's Drive and fills them in with them |
 
 ## Where data lives

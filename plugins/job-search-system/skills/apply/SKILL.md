@@ -30,6 +30,10 @@ If the mode is unclear, ask which one in a short line.
 3. Read the profile files the mode needs, fresh each session. Never work
    from a remembered version of someone's facts or wants.
 
+Read everything a step needs together, in as few calls as possible: the
+rule files in one, the profile files in another. One file at a time is slow
+for the user.
+
 ## Stance
 
 Read every draft the way a straight-talking recruiter would: someone who has

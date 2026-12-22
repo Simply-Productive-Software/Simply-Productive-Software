@@ -26,10 +26,9 @@ style preferences; breaking one is a blocker.
    show, order them, group them, and describe them in the posting's
    vocabulary when the meaning is the same. You may not raise the scope,
    level or result.
-8. Keep a claim map while drafting: each claim with the fact IDs behind
-   it, in the shape of `schemas/claim-map.json`. Save it as
-   `claims.json` next to the draft. It is how the reviewer and the code
-   checks trace claims.
+8. Tag each claim with the fact IDs behind it as you write it
+   (`draft-layout.md`). A script turns the tags into the claim map,
+   `claims.json`, which the code checks use to trace claims.
 
 Not factual claims, so they need no fact ID: the target employer and job
 title, why the user wants the role (when it comes from `answers.md` or
@@ -229,8 +228,9 @@ choose and write the content.
 
 ## Files
 
-Write each draft once, as plain text in the shape `draft-layout.md` gives,
-and run `checks/build_docs.py` to make the formatted files. The `.docx`
+Write each draft once, as a marked draft in the shape `draft-layout.md`
+gives. Run `checks/split_draft.py` to make the clean text and the claim map,
+then `checks/build_docs.py` to make the formatted files. The `.docx`
 becomes the Google Doc, and the PDF is exported from the Google Doc so fonts
 are embedded and the text extracts cleanly. Do not build PDFs with a script,
 and do not write HTML by hand.
